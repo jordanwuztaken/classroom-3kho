@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes</title>
+    <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/5/59/Google_Classroom_Logo.png" type="image/png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS Reset & Base --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #fff;
+            color: #3c4043;
+            overflow-x: hidden;
+        }
+
+        /* --- Utilities --- */
+        .material-icons {
+            color: #5f6368;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 50%;
+            transition: background 0.2s;
+            user-select: none;
+        }
+        .material-icons:hover {
+            background-color: rgba(95,99,104,0.1);
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 64px;
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 1000;
+            justify-content: space-between;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .logo-area img {
+            height: 32px; /* Classroom icon */
+        }
+
+        .logo-text {
+            font-family: 'Google Sans', sans-serif;
+            font-size: 22px;
+            color: #5f6368;
+            padding-left: 4px;
+        }
+
+        .logo-text:hover {
+            color: #1967d2;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            background-color: #a142f4;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+
+        /* --- Layout Container --- */
+        .container {
+            display: flex;
+            margin-top: 64px;
+            min-height: calc(100vh - 64px);
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 72px; /* Collapsed state style or fixed narrow width */
+            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-right: 1px solid transparent; /* Hidden unless expanded logic added */
+        }
+        
+        .sidebar-item {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .sidebar-item .material-icons {
+            margin: 0;
+        }
+        
+        .sidebar-item span {
+            font-size: 10px;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        /* --- Main Content (Grid) --- */
+        main {
+            flex-grow: 1;
+            padding: 24px;
+            background-color: #fff;
+        }
+
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 600px) { .class-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 900px) { .class-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 1300px) { .class-grid { grid-template-columns: repeat(4, 1fr); } }
+
+        /* --- Card Styling --- */
+        .card {
+            background: #fff;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 290px;
+            position: relative;
+            transition: box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            height: 100px;
+            padding: 16px 20px;
+            color: white;
+            position: relative;
+        }
+
+        .card-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .class-title {
+            font-family: 'Google Sans', sans-serif;
+            font-size: 20px;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .class-title:hover {
+            text-decoration: underline;
+        }
+
+        .class-section {
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .teacher-name {
+            font-size: 12px;
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+
+        .card-avatar {
+            position: absolute;
+            right: 16px;
+            top: 70px; /* Overlaps header and body */
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #fff; /* Fallback */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: #fff;
+        }
+        
+        /* Specific Card Colors */
+        .bg-blue { background-color: #1967d2; }
+        .bg-green { background-color: #1e8e3e; }
+        .bg-purple { background-color: #9334e6; }
+        .bg-pink { background-color: #e52592; }
+        .bg-orange { background-color: #e37400; }
+        
+        /* Avatar colors roughly matching header or contrasting */
+        .av-blue { background-color: #1967d2; }
+        .av-purple { background-color: #7627bb; }
+        .av-orange { background-color: #fa7b17; }
+        .av-img { background-size: cover; background-position: center; color: transparent; }
+
+        .card-body {
+            padding: 12px 16px;
+            flex-grow: 1;
+            margin-top: 30px; /* Space for avatar overlap */
+            color: #5f6368;
+            font-size: 12px;
+        }
+
+        .card-footer {
+            height: 48px;
+            border-top: 1px solid #dadce0;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-right: 8px;
+        }
+
+        /* --- Modal (Secret Feature) --- */
+        .modal-overlay {
+            display: none; /* Hidden by default */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            width: 90%;
+            height: 90vh;
+            background: #fff;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            background: #202124;
+            color: #fff;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-close {
+            background: #d93025;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <span class="material-icons">menu</span>
+            <div class="logo-area">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/59/Google_Classroom_Logo.png" alt="Logo">
+                <span class="logo-text">Classroom</span>
+            </div>
+        </div>
+        <div class="nav-right">
+            <span class="material-icons" title="Create or join a class">add</span>
+            <span class="material-icons" title="Google Apps">apps</span>
+            <div class="avatar" title="Google Account">U</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-item" title="Classes">
+                <span class="material-icons">home</span>
+                <span>Home</span>
+            </div>
+            <div class="sidebar-item" title="Calendar">
+                <span class="material-icons">calendar_today</span>
+                <span>Calendar</span>
+            </div>
+            <div class="sidebar-item" id="settings-trigger" title="Settings">
+                <span class="material-icons">settings</span>
+                <span>Settings</span>
+            </div>
+        </aside>
+
+        <main>
+            <div class="class-grid" id="class-grid">
+                </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="secret-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="btn-close" id="close-modal">Close</button>
+            </div>
+            <iframe id="game-frame" src="" allowfullscreen></iframe>
+        </div>
